@@ -22,7 +22,7 @@ Implement the 'IPlayer' interface:
       // To get a list of legal moves call board.AvailableColumns().
 
       return board.AvailableColumns()[0];  
-      // Simplest possible code, always play the leftmost availablecolumn.
+      // Simplest possible code, always play the leftmost available column.
   }
 
   public void GameOver(GameResult result)
