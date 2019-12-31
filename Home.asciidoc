@@ -1,12 +1,14 @@
-## Creating a CPU player
+# Creating a CPU player
 
-### IPlayer
+## IPlayer
 In the QuadRelate.Players project, add a new 'name' folder.
+
 Inside the folder, create a new C# class and name it appropriately.
 A reasonable name is 'CpuPlayerXXX' - where XXX is your name.
 
 Implement the 'IPlayer' interface:
-  public string Name => "Invincible";  // Display name, E.g., "The Unbeatable!".
+
+  public string Name => "The Unbeatable!";  // Display name, example given.
 
   public CpuPlayerVince(IRandomizer randomizer)
   {
@@ -29,13 +31,74 @@ Implement the 'IPlayer' interface:
       // It can be left empty unless you want to use previous games in your logic.
   }
 
-### Factory
+## Analyzing the board
+The colour the CPU player is currently playing is passed into the 'NextMove' method.
+
+You can get the contents of any cell by calling:
+
+  var cellContents = board[x, y];  // 0 <= x < 7, 0 <= y < 6 
+  // Returns Counter.Empty, Counter.Red, or Counter.Yellow.
+
+## Factory
 
 Add your player to the 'PlayerFactory' class:
-`  case nameof(CpuPlayerXXX): return new CpuPlayerXXX();`
+
+  case nameof(CpuPlayerXXX): return new CpuPlayerXXX();
 
 If you need a random number generator, there is one already named 'Randomizer'.
-This can be injected into your player here.
-`  case nameof(CpuPlayerXXX): return new CpuPlayerXXX(_randomizer);`
 
+This can be injected into your player thus.
 
+  case nameof(CpuPlayerXXX): return new CpuPlayerXXX(_randomizer);
+
+You can use it in your CPU player by adding:
+
+  public int NextMove(Board board, Counter colour)
+  {
+    var index = _randomizer.Next(board.AvailableColumns().Count);
+    return board.AvailableColumns()[index];
+  }
+
+## Playing a game
+### Human vs CPU
+To play a game against your CPU player, edit the 'Program' class:
+
+  var playerOne = factory.CreatePlayer(nameof(HumanPlayer));
+  var playerTwo = factory.CreatePlayer(nameof(CpuPlayerXXXX));
+
+  var score = gamePlayer.PlayOneGame(playerOne, playerTwo);
+
+And enter a number 1..7 to play a move.
+
+### CPU vs CPU
+To play games between two CPU players, edit the 'Program' class:
+
+  var playerOne = factory.CreatePlayer(nameof(CpuPlayerRandom));  // Or any other CPU player.
+  var playerTwo = factory.CreatePlayer(nameof(CpuPlayerXXXX));
+
+  var score = gamePlayer.PlayMultipleGames(playerOne, playerTwo, 1000); // Play 1000 games.
+
+The games will alternate the starting player.
+
+## Tips
+
+* Add helper classes in your named folder.
+Don't put all of your code in the player class (unless it is super simple).
+
+* Use a randomizer otherwise you may find that a lot of the games have exactly the same moves - not very helpful when trying to improve your algorithms.
+
+* Try different moves on the board by cloning it.
+
+For example, a simple test to see if you have a winning move is:
+
+  foreach (var move in board.AvailableColumns())  // Try each legal move.
+  {
+    var clone = board.Clone();  // Make a copy of the current board status.
+    clone.PlaceCounter(move, colour);  // Try each move on a cloned board.
+    if (clone.IsGameOver())  // Check the result. Have we won?
+      return move;  // If we have, return the move - we wont find anything better.
+  }
+
+* Think of a strategy first, then look at the other CPU classes to get hints on how to write the code.
+
+* Start small - E.g., what would happen if we always played the middle available column? Is that better than random?
