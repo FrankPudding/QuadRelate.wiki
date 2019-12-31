@@ -10,9 +10,9 @@ Implement the 'IPlayer' interface:
 
   public string Name => "The Unbeatable!";  // Display name, example given.
 
-  public CpuPlayerVince(IRandomizer randomizer)
+  public CpuPlayerXXXX(IRandomizer randomizer)
   {
-      _randomizer = randomizer;
+      _randomizer = randomizer;  // Optional - see below.
   }
 
   public int NextMove(Board board, Counter colour)
