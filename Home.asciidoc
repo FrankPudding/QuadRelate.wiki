@@ -1,0 +1,41 @@
+## Creating a CPU player
+
+### IPlayer
+In the QuadRelate.Players project, add a new 'name' folder.
+Inside the folder, create a new C# class and name it appropriately.
+A reasonable name is 'CpuPlayerXXX' - where XXX is your name.
+
+Implement the 'IPlayer' interface:
+  public string Name => "Invincible";  // Display name, E.g., "The Unbeatable!".
+
+  public CpuPlayerVince(IRandomizer randomizer)
+  {
+      _randomizer = randomizer;
+  }
+
+  public int NextMove(Board board, Counter colour)
+  {
+      // Add code to analyze the board and return a move.
+      // Where 0 <= move <= 6. The columns are numbered from zero.
+      // To get a list of legal moves call board.AvailableColumns().
+
+      return board.AvailableColumns()[0];
+  }
+
+  public void GameOver(GameResult result)
+  {
+      // This is called when each game has finished.
+      // It contains a list of moves and the winning colour.
+      // It can be left empty unless you want to use previous games in your logic.
+  }
+
+### Factory
+
+Add your player to the 'PlayerFactory' class:
+`  case nameof(CpuPlayerXXX): return new CpuPlayerXXX();`
+
+If you need a random number generator, there is one already named 'Randomizer'.
+This can be injected into your player here.
+`  case nameof(CpuPlayerXXX): return new CpuPlayerXXX(_randomizer);`
+
+
