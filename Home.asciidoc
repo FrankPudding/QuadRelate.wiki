@@ -21,7 +21,7 @@ Implement the 'IPlayer' interface:
       // Where 0 <= move <= 6. The columns are numbered from zero.
       // To get a list of legal moves call board.AvailableColumns().
 
-      return board.AvailableColumns()[0];
+      return board.AvailableColumns()[0];  // Simplest possible code, always play the leftmost possible column.
   }
 
   public void GameOver(GameResult result)
