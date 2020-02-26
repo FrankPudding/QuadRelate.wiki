@@ -44,6 +44,16 @@ You can get the contents of any cell by calling:
   var cellContents = board[x, y];  // 0 <= x < 7, 0 <= y < 6 
   // Returns Counter.Empty, Counter.Red, or Counter.Yellow.
 
+So to try out a move:
+
+  board.PlaceCounter(move, colour);  // Although you should clone the board first (see sample code below).
+
+You shouldn't use:
+
+  board[x, y] = colour;
+
+Because that might throw an exception of the cells below it were blank.
+
 ## Factory
 
 Add your player to the 'PlayerFactory' class:
