@@ -60,17 +60,17 @@ You can use the randomizer in your CPU player by adding:
 
 ## Playing a game
 ### Human vs CPU
-To play a game against your CPU player, edit the 'Program' class:
+To play a game against your CPU player, edit the 'Program' class so it contains these lines:
 
   var playerOne = factory.CreatePlayer(nameof(HumanPlayer));
   var playerTwo = factory.CreatePlayer(nameof(CpuPlayerXXXX));
 
   var score = gamePlayer.PlayOneGame(playerOne, playerTwo);
 
-And enter a number 1..7 to play a move.
+Run the app, and enter a column number (1..7) to play a move.
 
 ### CPU vs CPU
-To play games between two CPU players, edit the 'Program' class:
+To play games between two CPU players, edit the 'Program' class to:
 
   var playerOne = factory.CreatePlayer(nameof(CpuPlayerRandom));  // Or any other CPU player.
   var playerTwo = factory.CreatePlayer(nameof(CpuPlayerXXXX));
