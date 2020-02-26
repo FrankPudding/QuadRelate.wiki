@@ -88,7 +88,7 @@ Don't put all of your code in the player class (unless it is super simple).
 
 * Try different moves on the board by cloning it.
 
-For example, a simple test to see if you have a winning move is:
+A simple test to see if you have a winning move is:
 
   foreach (var move in board.AvailableColumns())  // Try each legal move.
   {
@@ -96,6 +96,14 @@ For example, a simple test to see if you have a winning move is:
     clone.PlaceCounter(move, colour);  // Try each move on a cloned board.
     if (clone.IsGameOver())  // Check the result. Have we won?
       return move;  // If we have, return the move - we wont find anything better.
+  }
+
+And a simple, completely random, player could be defined as:
+
+  public int NextMove(Board board, Counter colour)
+  {
+    var index = _playerInitializer.Randomizer.Next(board.AvailableColumns().Count);
+    return board.AvailableColumns()[index];
   }
 
 * Think of a strategy first, then look at the other CPU classes to get hints on how to write the code.
