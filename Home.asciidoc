@@ -81,12 +81,18 @@ The games will alternate the starting player.
 
 ## Tips
 
+* Try different moves on the board by cloning it (see sample code below).
+
 * Add helper classes in your named folder.
 Don't put all of your code in the player class (unless it is super simple).
 
-* Use a randomizer otherwise you may find that a lot of the games have exactly the same moves - not very helpful when trying to improve your algorithms.
+* Use a randomizer otherwise you may find that a lot of the games have exactly the same moves - not very helpful when trying to improve your algorithms (see sample code below).
 
-* Try different moves on the board by cloning it.
+* Think of a strategy first, then look at the other CPU classes to get hints on how to write the code.
+
+* Start small - E.g., what would happen if we always played the middle available column? Is that better than random?
+
+## Sample Code
 
 A simple test to see if you have a winning move is:
 
@@ -103,15 +109,9 @@ And a simple, completely random, player could be defined as:
   public int NextMove(Board board, Counter colour)
   {
     var possibleMoves = board.AvailableColumns();
-    // If columns 2 - 5 are full, board.AvailableColumns() will return {0,1,6}.
-
+      // If columns 2 - 5 are full, board.AvailableColumns() will return {0,1,6}.
     var index = _playerInitializer.Randomizer.Next(possibleMoves.Count);
-    // Get a random number between 0 and 2 (inclusive).
-
+      // Get a random number between 0 and 2 (inclusive).
     return board.AvailableColumns()[index];
-    // Returns 0, 1 or 6.
+      // Returns 0, 1 or 6.
   }
-
-* Think of a strategy first, then look at the other CPU classes to get hints on how to write the code.
-
-* Start small - E.g., what would happen if we always played the middle available column? Is that better than random?
