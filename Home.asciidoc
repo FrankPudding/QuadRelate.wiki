@@ -1,7 +1,7 @@
 # Creating a CPU player
 
 ## IPlayer
-In the QuadRelate.Players project, add a new 'name' folder.
+In the QuadRelate.Players project, add a new 'name' folder (E.g., 'Vince.M').
 
 Inside the folder, create a new C# class and name it appropriately.
 A reasonable name is 'CpuPlayerXXX' - where XXX is your name.
@@ -10,10 +10,14 @@ Implement the 'IPlayer' interface:
 
   public string Name => "The Unbeatable!";  // Display name, example given.
 
-  public CpuPlayerXXXX(IRandomizer randomizer)
+  private readonly IPlayerInitializer _playerInitializer;
+        
+  public CpuPlayerXXX(IPlayerInitializer playerInitializer)
   {
-      _randomizer = randomizer;  // Optional - see below.
+    _playerInitializer = playerInitializer;
   }
+
+The player initializer object contains shared services that all 'players' are free to use. E.g., Randomizer. 
 
   public int NextMove(Board board, Counter colour)
   {
