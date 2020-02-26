@@ -85,6 +85,7 @@ The games will alternate the starting player.
 
 * Add helper classes in your named folder.
 Don't put all of your code in the player class (unless it is super simple).
+This will also make it easy to combine strategies.
 
 * Use a randomizer otherwise you may find that a lot of the games have exactly the same moves - not very helpful when trying to improve your algorithms (see sample code below).
 
@@ -94,7 +95,7 @@ Don't put all of your code in the player class (unless it is super simple).
 
 ## Sample Code
 
-A simple test to see if you have a winning move is:
+A simple test for a winning move is:
 
   foreach (var move in board.AvailableColumns())  // Try each legal move.
   {
@@ -104,7 +105,7 @@ A simple test to see if you have a winning move is:
       return move;  // If we have, return the move - we wont find anything better.
   }
 
-And a simple, completely random, player could be defined as:
+And completely random, player can be defined with a small amount of code:
 
   public int NextMove(Board board, Counter colour)
   {
