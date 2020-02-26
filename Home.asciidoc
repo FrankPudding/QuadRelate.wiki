@@ -102,8 +102,14 @@ And a simple, completely random, player could be defined as:
 
   public int NextMove(Board board, Counter colour)
   {
-    var index = _playerInitializer.Randomizer.Next(board.AvailableColumns().Count);
+    var possibleMoves = board.AvailableColumns();
+    // If columns 2 - 5 are full, board.AvailableColumns() will return {0,1,6}.
+
+    var index = _playerInitializer.Randomizer.Next(possibleMoves.Count);
+    // Get a random number between 0 and 2 (inclusive).
+
     return board.AvailableColumns()[index];
+    // Returns 0, 1 or 6.
   }
 
 * Think of a strategy first, then look at the other CPU classes to get hints on how to write the code.
