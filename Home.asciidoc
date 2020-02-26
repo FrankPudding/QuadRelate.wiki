@@ -48,19 +48,13 @@ You can get the contents of any cell by calling:
 
 Add your player to the 'PlayerFactory' class:
 
-  case nameof(CpuPlayerXXX): return new CpuPlayerXXX();
+  case nameof(CpuPlayerXXXX): return new CpuPlayerXXXX(_playerInitializer);
 
-If you need a random number generator, there is one already named 'Randomizer'.
-
-This can be injected into your player thus.
-
-  case nameof(CpuPlayerXXX): return new CpuPlayerXXX(_randomizer);
-
-You can use it in your CPU player by adding:
+You can use the randomizer in your CPU player by adding:
 
   public int NextMove(Board board, Counter colour)
   {
-    var index = _randomizer.Next(board.AvailableColumns().Count);
+    var index = _playerInitializer.Randomizer.Next(board.AvailableColumns().Count);
     return board.AvailableColumns()[index];
   }
 
